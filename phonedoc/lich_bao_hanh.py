@@ -37,10 +37,7 @@ class LichBaoHanh:
         """Có sẵn phần đặt lịch (làm mẫu cho Mục 4.3): thêm mã bảo hành vào cuối danh sách, ghi ("dat", ma_bao_hanh).
         Dòng HOAN_THIEN bên dưới thuộc Mục 4.4: xoá hết các thao tác đang chờ làm lại."""
         
-        
-        self.ds_bao_hanh.append(ma_bao_hanh)
-        self._lich_su.push(("dat", ma_bao_hanh))
-        self._lam_lai = ArrayStack()
+        pass
 
     def huy_bao_hanh(self, ma_bao_hanh):
         """Huỷ lần xuất hiện đầu tiên của ma_bao_hanh, ghi ("huy", ma_bao_hanh, vi_tri), trả True.
@@ -48,8 +45,8 @@ class LichBaoHanh:
         Mục 4.4: huỷ thành công thì xoá hết các thao tác đang chờ làm lại."""
         pos = -1
         for i in range(len(self.ds_bao_hanh)):
-            if self.ds_bao_hanh[i] == ma_bao_hanh
-            pos = 1
+            if self.ds_bao_hanh[i] == ma_bao_hanh:
+                pos = 1
             break
         if pos == -1:
             return False
@@ -94,4 +91,3 @@ class LichBaoHanh:
             self.ds_bao_hanh.pop(pos)
             self._lam_lai.push(thao_tac)
             return ma_bao_hanh
-        
